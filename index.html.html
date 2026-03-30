@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kromatik | Recubrimientos de Alto Impacto</title>
+    <!-- SEO -->
+    <meta name="description" content="Kromatik (HTC Coverings): Microcemento, Epóxicos y acabados de lujo en México. Transformamos espacios con luminosidad y diseño superior.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --negro-kromatik: #0D0D0D;
+            --champagne-gold: #C9A84C;
+            --blanco-hueso: #F5F0E8;
+            --grafito-medio: #2A2A2A;
+            --dorado-suave: #E8D5A3;
+            --glass: rgba(13, 13, 13, 0.7);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--negro-kromatik);
+            color: var(--blanco-hueso);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--champagne-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--blanco-hueso);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--champagne-gold);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(13,13,13,0.6), rgba(13,13,13,0.6)), 
+                        url('https://images.unsplash.com/photo-1600607687940-47a04b629571?auto=format&fit=crop&q=80&w=2070') center/cover no-repeat;
+            padding: 0 10%;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 1s forwards 0.5s;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--dorado-suave);
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.8s;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: var(--transition);
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--champagne-gold);
+            color: var(--negro-kromatik);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dorado-suave);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(201, 168, 76, 0.3);
+        }
+
+        /* --- SERVICES --- */
+        .section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--champagne-gold);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--grafito-medio);
+            padding: 40px;
+            border-radius: 5px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .card:hover {
+            border-color: var(--champagne-gold);
+            transform: translateY(-10px);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--champagne-gold);
+            margin-bottom: 20px;
+        }
+
+        /* --- CONFIGURADOR WIZARD --- */
+        .config-container {
+            background: var(--grafito-medio);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .config-steps {
+            padding: 50px;
+            border-right: 1px solid rgba(245, 240, 232, 0.1);
+        }
+
+        .config-preview {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a1a;
+            position: relative;
+        }
+
+        .step { display: none; }
+        .step.active { display: block; animation: fadeIn 0.5s; }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .option-btn {
+            padding: 15px;
+            background: transparent;
+            border: 1px solid var(--dorado-suave);
+            color: var(--blanco-hueso);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option-btn.selected {
+            background: var(--champagne-gold);
+            color: var(--negro-kromatik);
+        }
+
+        .visual-preview {
+            width: 100%;
+            height: 350px;
+            border-radius: 10px;
+            transition: var(--transition);
+            background-color: #555;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efectos dinámicos del preview */
+        .finish-glossy { box-shadow: inset 0 0 100px rgba(255,255,255,0.3); }
+        .finish-metallic { background-image: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 50%, rgba(255,255,255,0.4) 100%); }
+        
+        /* Patrones */
+        .pattern-geo { background-image: radial-gradient(var(--champagne-gold) 1px, transparent 1px); background-size: 30px 30px; }
+        .pattern-hex { background-image: linear-gradient(30deg, #444 12%, transparent 12.5%, transparent 87%, #444 87.5%, #444), linear-gradient(150deg, #444 12%, transparent 12.5%, transparent 87%, #444 87.5%, #444), linear-gradient(30deg, #444 12%, transparent 12.5%, transparent 87%, #444 87.5%, #444), linear-gradient(150deg, #444 12%, transparent 12.5%, transparent 87%, #444 87.5%, #444), linear-gradient(60deg, #999 25%, transparent 25.5%, transparent 75%, #999 75%, #999), linear-gradient(60deg, #999 25%, transparent 25.5%, transparent 75%, #999 75%, #999); background-size: 80px 140px; }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+            border-radius: 2px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--champagne-gold);
+            width: 20%;
+            transition: var(--transition);
+        }
+
+        /* --- PORTAFOLIO --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-auto-rows: 250px;
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #050505;
+            padding: 80px 10% 30px;
+            border-top: 1px solid var(--grafito-medio);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .config-container { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .config-steps { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">Kromatik</div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#configurador">Configurador</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+        <a href="#contacto" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.8rem;">Cotizar</a>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Superficies que Inspiran</h1>
+            <p>Especialistas en recubrimientos de alta gama. Microcemento, Epóxicos y texturas que elevan el valor de tu espacio.</p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <a href="#configurador" class="btn btn-primary">Diseña tu espacio</a>
+                <a href="#servicios" class="btn" style="border: 1px solid var(--champagne-gold);">Ver Acabados</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="servicios">
+        <div class="section-title">
+            <h2>Nuestras Soluciones</h2>
+            <p>Acabados con propiedades mecánicas superiores y estética impecable.</p>
+        </div>
+        <div class="services-grid">
+            <div class="card">
+                <i class="fas fa-layer-group"></i>
+                <h3>Microcemento</h3>
+                <p>Continuidad absoluta sin juntas. Ideal para renovaciones sobre pisos existentes.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-vial"></i>
+                <h3>Epóxico Metálico</h3>
+                <p>Efecto de profundidad tridimensional con brillo tipo espejo y alta resistencia.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-brush"></i>
+                <h3>Mármol Sintético</h3>
+                <p>Lujo atemporal con la durabilidad de los polímeros modernos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background-color: #080808;" id="configurador">
+        <div class="section-title">
+            <h2 style="color: var(--blanco-hueso);">Kromatik <span style="color: var(--champagne-gold);">Studio</span></h2>
+            <p>Configura tu acabado personalizado en tiempo real.</p>
+        </div>
+
+        <div class="config-container">
+            <div class="config-steps">
+                <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+                
+                <!-- STEP 1 -->
+                <div class="step active" id="step1">
+                    <h3>1. Tipo de Superficie</h3>
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="updateConfig('surface', 'Piso Interior', 1)">Piso Interior</button>
+                        <button class="option-btn" onclick="updateConfig('surface', 'Pared Interior', 1)">Pared Interior</button>
+                        <button class="option-btn" onclick="updateConfig('surface', 'Fachada', 1)">Fachada Exterior</button>
+                        <button class="option-btn" onclick="updateConfig('surface', 'Mueble', 1)">Mueble / Objeto</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="step" id="step2">
+                    <h3>2. Material Base</h3>
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="updateConfig('material', 'Microcemento', 2)">Microcemento</button>
+                        <button class="option-btn" onclick="updateConfig('material', 'Epóxico', 2)">Epóxico</button>
+                        <button class="option-btn" onclick="updateConfig('material', 'Pintura', 2)">Pintura Especial</button>
+                        <button class="option-btn" onclick="updateConfig('material', 'Vinilo', 2)">Vinilo</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="step" id="step3">
+                    <h3>3. Terminado</h3>
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="updateConfig('finish', 'glossy', 3)">Brillante / Espejo</button>
+                        <button class="option-btn" onclick="updateConfig('finish', 'matte', 3)">Mate Natural</button>
+                        <button class="option-btn" onclick="updateConfig('finish', 'metallic', 3)">Metálico</button>
+                        <button class="option-btn" onclick="updateConfig('finish', 'satin', 3)">Satinado</button>
+                    </div>
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="step" id="step4">
+                    <h3>4. Patrón de Corte</h3>
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="updateConfig('pattern', 'solid', 4)">Liso Continuo</button>
+                        <button class="option-btn" onclick="updateConfig('pattern', 'geo', 4)">Geométrico</button>
+                        <button class="option-btn" onclick="updateConfig('pattern', 'hex', 4)">Hexagonal</button>
+                        <button class="option-btn" onclick="updateConfig('pattern', 'lines', 4)">Franjas</button>
+                    </div>
+                </div>
+
+                <!-- STEP 5 -->
+                <div class="step" id="step5">
+                    <h3>5. Color Base</h3>
+                    <div class="options-grid" style="grid-template-columns: repeat(4, 1fr);">
+                        <div class="color-circle" onclick="updateConfig('color', '#F5F0E8', 5)" style="background:#F5F0E8; width:40px; height:40px; border-radius:50%; cursor:pointer; border:2px solid white;"></div>
+                        <div class="color-circle" onclick="updateConfig('color', '#2A2A2A', 5)" style="background:#2A2A2A; width:40px; height:40px; border-radius:50%; cursor:pointer; border:2px solid white;"></div>
+                        <div class="color-circle" onclick="updateConfig('color', '#C9A84C', 5)" style="background:#C9A84C; width:40px; height:40px; border-radius:50%; cursor:pointer; border:2px solid white;"></div>
+                        <div class="color-circle" onclick="updateConfig('color', '#4A5D4E', 5)" style="background:#4A5D4E; width:40px; height:40px; border-radius:50%; cursor:pointer; border:2px solid white;"></div>
+                    </div>
+                    <br><br>
+                    <button class="btn btn-primary" onclick="finishConfig()">Finalizar Diseño</button>
+                </div>
+
+                <div id="summary" style="display:none; text-align: center;">
+                    <h3>¡Diseño Listoo!</h3>
+                    <p id="summary-text" style="margin: 20px 0;"></p>
+                    <button class="btn btn-primary" onclick="location.reload()">Reiniciar</button>
+                </div>
+            </div>
+
+            <div class="config-preview">
+                <div class="visual-preview" id="main-preview">
+                    <!-- Efectos vía CSS -->
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <p>Vista Previa Interactiva</p>
+                    <small id="selection-label">Esperando selección...</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="portafolio">
+        <div class="section-title">
+            <h2>Proyectos Recientes</h2>
+        </div>
+        <div class="gallery">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=800" alt="Residencial"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=800" alt="Industrial"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1615876234586-d7c139a557cd?auto=format&fit=crop&q=80&w=800" alt="Comercial"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&q=80&w=800" alt="Lujo"></div>
+        </div>
+    </section>
+
+    <section class="section" id="contacto">
+        <div class="config-container" style="display: block; padding: 50px;">
+            <div class="section-title">
+                <h2>Contáctanos</h2>
+                <p>Tlalnepantla, Estado de México</p>
+            </div>
+            <form style="max-width: 600px; margin: 0 auto;">
+                <input type="text" placeholder="Nombre completo" style="width:100%; padding:15px; margin-bottom:15px; background:transparent; border:1px solid #444; color:white;">
+                <input type="email" placeholder="Correo electrónico" style="width:100%; padding:15px; margin-bottom:15px; background:transparent; border:1px solid #444; color:white;">
+                <textarea placeholder="Cuéntanos sobre tu proyecto" rows="5" style="width:100%; padding:15px; margin-bottom:15px; background:transparent; border:1px solid #444; color:white;"></textarea>
+                <button type="submit" class="btn btn-primary" style="width:100%">Enviar Solicitud</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px;">
+            <div>
+                <h3 style="color:var(--champagne-gold); margin-bottom: 20px;">KROMATIK</h3>
+                <p>Innovación en recubrimientos y acabados de alto impacto visual en México.</p>
+            </div>
+            <div>
+                <h4>Navegación</h4><br>
+                <p>Nosotros</p>
+                <p>Servicios</p>
+                <p>Configurador</p>
+                <p>Portafolio</p>
+            </div>
+            <div>
+                <h4>Contacto</h4><br>
+                <p><i class="fas fa-phone"></i> +52 55 1234 5678</p>
+                <p><i class="fas fa-envelope"></i> ventas@kromatik.mx</p>
+                <p><i class="fas fa-map-marker-alt"></i> Tlalnepantla, Edo. Mex.</p>
+            </div>
+        </div>
+        <div style="text-align: center; border-top: 1px solid #222; padding-top: 20px; font-size: 0.8rem;">
+            &copy; 2025 Kromatik (HTC Coverings). Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // --- NAVBAR SCROLL EFFECT ---
+        window.onscroll = function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        };
+
+        // --- CONFIGURADOR LOGIC ---
+        let currentSelection = {
+            surface: '',
+            material: '',
+            finish: '',
+            pattern: '',
+            color: '#555'
+        };
+
+        function updateConfig(property, value, step) {
+            currentSelection[property] = value;
+            
+            // Actualizar UI del preview
+            const preview = document.getElementById('main-preview');
+            const label = document.getElementById('selection-label');
+            
+            if(property === 'color') preview.style.backgroundColor = value;
+            if(property === 'finish') {
+                preview.className = 'visual-preview'; // Reset
+                preview.classList.add('finish-' + value);
+            }
+            if(property === 'pattern') {
+                preview.classList.remove('pattern-geo', 'pattern-hex');
+                if(value !== 'solid') preview.classList.add('pattern-' + value);
+            }
+
+            label.innerText = `${currentSelection.surface} | ${currentSelection.material} | ${currentSelection.finish}`;
+
+            // Manejo de Pasos
+            if(step < 5) {
+                document.getElementById('step' + step).classList.remove('active');
+                document.getElementById('step' + (step + 1)).classList.add('active');
+                document.getElementById('progress').style.width = (step + 1) * 20 + '%';
+            }
+        }
+
+        function finishConfig() {
+            document.getElementById('step5').classList.remove('active');
+            document.getElementById('summary').style.display = 'block';
+            document.getElementById('summary-text').innerText = 
+                `Has diseñado un acabado de ${currentSelection.material} para ${currentSelection.surface}, con un terminado ${currentSelection.finish} y patrón ${currentSelection.pattern}.`;
+        }
+
+        // --- ANIMACIONES REVEAL ---
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .section-title').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
